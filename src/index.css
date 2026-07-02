@@ -1,0 +1,544 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   DISHUM × KEBABECUE - Premium CSS
+   ======================================== */
+
+/* Root Variables */
+:root {
+  --char: #1a1410;
+  --char-2: #241e18;
+  --dishum: #c4785a;
+  --dishum-terracotta: #b85c38;
+  --dishum-clay: #d4a574;
+  --dishum-brass: #c9a962;
+  --kebabecue: #e2652b;
+  --kebabecue-ember: #ff6b35;
+  --kebabecue-smoke: #3d3d3d;
+  --turmeric: #d9a441;
+  --cream: #f3e6d3;
+  --cream-dim: #cbb99f;
+  --teal: #235c53;
+  --chili: #a63a2a;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(226, 101, 43, 0.4);
+  color: var(--cream);
+}
+
+/* Base Body Styles */
+body {
+  background: var(--char);
+  color: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--char);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--turmeric);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dishum);
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+h1, h2, h3, .display-font {
+  font-family: 'Fraunces', serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* ========================================
+   BUTTONS & INTERACTIVE ELEMENTS
+   ======================================== */
+
+.btn {
+  @apply font-manrope font-bold text-sm px-8 py-4 rounded-full border-none cursor-pointer
+         tracking-wide transition-all duration-300 ease-smooth;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-b from-kebabecue-light to-kebabecue text-char
+         shadow-ember-sm;
+  background: linear-gradient(180deg, #ff8a50 0%, #e2652b 100%);
+  box-shadow: 0 10px 30px -8px rgba(226, 101, 43, 0.55),
+              inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px -8px rgba(226, 101, 43, 0.7);
+}
+
+.btn-ghost {
+  @apply bg-transparent text-cream border border-cream/30;
+}
+
+.btn-ghost:hover {
+  @apply border-cream;
+  transform: translateY(-3px);
+}
+
+.btn-dishum {
+  background: linear-gradient(180deg, #d8967a 0%, #c4785a 100%);
+  @apply text-char;
+  box-shadow: 0 10px 30px -8px rgba(196, 120, 90, 0.55);
+}
+
+.btn-dishum:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px -8px rgba(196, 120, 90, 0.7);
+}
+
+/* Focus States */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--turmeric);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+.nav-blend {
+  mix-blend-mode: difference;
+}
+
+.nav-solid {
+  background: rgba(26, 20, 16, 0.95);
+  backdrop-filter: blur(12px);
+  mix-blend-mode: normal;
+}
+
+/* ========================================
+   CUSTOM CURSOR
+   ======================================== */
+
+.custom-cursor {
+  cursor: none;
+}
+
+.cursor-ember {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 101, 43, 0.8) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+/* ========================================
+   PROGRESS BAR - CHARCOAL ROD
+   ======================================== */
+
+.progress-charcoal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--dishum) 0%,
+    var(--kebabecue) 50%,
+    var(--dishum-ember) 100%);
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(226, 101, 43, 0.5);
+  transition: width 0.1s ease-out;
+}
+
+/* ========================================
+   TEXTURES & BACKGROUNDS
+   ======================================== */
+
+/* Burnt Wood Texture */
+.texture-wood {
+  position: relative;
+}
+
+.texture-wood::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Charcoal Dust Texture */
+.texture-charcoal {
+  position: relative;
+}
+
+.texture-charcoal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Hammered Copper Effect */
+.texture-copper {
+  background: linear-gradient(135deg, #b87333 0%, #da9f5b 25%, #b87333 50%, #8b5a2b 75%, #b87333 100%);
+  background-size: 200% 200%;
+}
+
+/* Linen Paper */
+.texture-linen {
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Tribal Pattern Overlay */
+.tribal-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2l-2 2V0zm0 4l4-4h2l-6 6V4zm0 4l8-8h2L40 10V8zm0 4L52 0h2L40 14v-2zm0 4L56 0h2L40 18v-2zm0 4L60 0h2L40 22v-2zm0 4L64 0h2L40 26v-2zm0 4L68 0h2L40 30v-2zm0 4L72 0h2L40 34v-2zm0 4L76 0h2L40 38v-2zm0 4L80 0v2L42 40h-2zm4 0L80 4v2L46 40h-2zm4 0L80 8v2L50 40h-2zm4 0l28-28v2L54 40h-2zm4 0l24-24v2L58 40h-2zm4 0l20-20v2L62 40h-2zm4 0l16-16v2L66 40h-2zm4 0l12-12v2L70 40h-2zm4 0l8-8v2l-6 6h-2zm4 0l4-4v2l-2 2h-2zm0 40h-2l2-2v2zm0-4l-4 4h-2l6-6v2zm0-4l-8 8h-2l10-10v2zm0-4l-12 12h-2l14-14v2zm0-4l-16 16h-2l18-18v2zm0-4l-20 20h-2l22-22v2zm0-4l-24 24h-2l26-26v2zm0-4l-28 28h-2l30-30v2zm0-4l-32 32h-2l34-34v2zm0-4l-36 36h-2l38-38v2zm0-4L42 80h-2l40-40v2zm-4 0L38 80h-2l40-40v2zm-4 0L34 80h-2l40-40v2zm-4 0L30 80h-2l40-40v2zm-4 0L26 80h-2l40-40v2zm-4 0L22 80h-2l40-40v2zm-4 0L18 80h-2l40-40v2zm-4 0L14 80h-2l40-40v2zm-4 0L10 80H8l40-40v2zm-4 0L6 80H4l40-40v2zm-4 0L2 80H0l40-40v2z' fill='%23c9a962' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* Smoke Effect */
+.smoke-effect {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(100, 100, 100, 0.1) 0%, transparent 60%);
+  animation: smoke 8s ease-in-out infinite;
+}
+
+/* ========================================
+   SPLIT SCREEN ANIMATION
+   ======================================== */
+
+.split-screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.split-left,
+.split-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.split-left {
+  left: 0;
+  background: linear-gradient(135deg, #8b6f47 0%, #c4785a 60%, #d4a574 100%);
+}
+
+.split-right {
+  right: 0;
+  background: linear-gradient(135deg, #1a1410 0%, #2a231d 40%, #e2652b 100%);
+}
+
+.split-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: linear-gradient(180deg, transparent 0%, var(--turmeric) 20%, var(--turmeric) 80%, transparent 100%);
+  transform: translateX(-50%);
+  transition: opacity 1s ease, transform 1s ease;
+  z-index: 10;
+  box-shadow: 0 0 30px rgba(217, 164, 65, 0.5);
+}
+
+/* ========================================
+   EMBER PARTICLES
+   ======================================== */
+
+.ember-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--kebabecue);
+  box-shadow: 0 0 10px var(--kebabecue-ember), 0 0 20px rgba(226, 101, 43, 0.5);
+  animation: ember-float 4s ease-in-out infinite;
+}
+
+@keyframes ember-float {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100px) translateX(20px) scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-200px) translateX(-10px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   CATEGORY PANELS - MENU
+   ======================================== */
+
+.category-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.category-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(26, 20, 16, 0.8) 100%);
+  z-index: 1;
+  transition: all 0.5s ease;
+}
+
+.category-panel:hover::before {
+  background: linear-gradient(180deg, transparent 20%, rgba(26, 20, 16, 0.9) 100%);
+}
+
+.category-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(226, 101, 43, 0) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+}
+
+.category-panel:hover::after {
+  opacity: 1;
+  animation: ember-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes ember-glow {
+  0% {
+    background: radial-gradient(circle at 50% 50%, rgba(226, 101, 43, 0.1) 0%, transparent 50%);
+  }
+  100% {
+    background: radial-gradient(circle at 50% 50%, rgba(226, 101, 43, 0.25) 0%, transparent 60%);
+  }
+}
+
+/* Smoke wisps on hover */
+.category-panel .smoke-wisp {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(ellipse at 70% 90%, rgba(150, 150, 150, 0.15) 0%, transparent 50%);
+  z-index: 3;
+}
+
+.category-panel:hover .smoke-wisp {
+  opacity: 1;
+  animation: smoke-wisp 3s ease-in-out infinite;
+}
+
+@keyframes smoke-wisp {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* ========================================
+   KITCHEN JOURNEY - HORIZONTAL SCROLL
+   ======================================== */
+
+.kitchen-scroll {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 2rem;
+}
+
+.kitchen-stage {
+  flex: 0 0 80vw;
+  max-width: 500px;
+  scroll-snap-align: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kitchen-stage.active {
+  transform: scale(1.05);
+}
+
+/* ========================================
+   WORLD MAP - KEBABECUE
+   ======================================== */
+
+.world-map-region {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.world-map-region:hover {
+  filter: brightness(1.3);
+  transform: scale(1.05);
+}
+
+.world-map-region.active {
+  filter: brightness(1.5) drop-shadow(0 0 10px var(--kebabecue));
+}
+
+/* ========================================
+   MASSIVE TYPOGRAPHY
+   ======================================== */
+
+.text-massive {
+  font-size: clamp(4rem, 15vw, 15rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+}
+
+/* Staggered Text Animation */
+.text-stagger {
+  overflow: hidden;
+}
+
+.text-stagger span {
+  display: inline-block;
+  transform: translateY(100%);
+  opacity: 0;
+  animation: stagger-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes stagger-in {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   INGREDIENT CARDS - JHARKHAND
+   ======================================== */
+
+.ingredient-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2a231d 0%, #1a1410 100%);
+  border: 1px solid rgba(196, 120, 90, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ingredient-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(196, 120, 90, 0.5);
+  box-shadow: 0 30px 60px -20px rgba(196, 120, 90, 0.3);
+}
+
+.ingredient-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(196, 120, 90, 0.1) 0%, transparent 100%);
+}
+
+/* ========================================
+   PHILOSOPHY SECTION
+   ======================================== */
+
+.philosophy-item {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.philosophy-item::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--dishum);
+  font-weight: 300;
+  font-size: 1.5rem;
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   RESPONSIVE UTILITIES
+   ======================================== */
+
+@media (max-width: 768px) {
+  .split-left,
+  .split-right {
+    width: 100%;
+    height: 50vh;
+  }
+
+  .split-right {
+    top: 50%;
+    bottom: auto;
+    right: auto;
+    left: 0;
+  }
+}
+
+/* Hide scrollbar for horizontal scroll sections */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
